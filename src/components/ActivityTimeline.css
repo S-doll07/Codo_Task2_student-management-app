@@ -1,0 +1,132 @@
+
+.activity-panel {
+  margin-top: 25px;
+  padding: 25px;
+  border: 1px solid rgba(72, 217, 240, 0.2);
+  border-radius: 18px;
+  background: rgba(12, 21, 45, 0.88);
+  backdrop-filter: blur(12px);
+  color: #f2f7ff;
+}
+
+.activity-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 23px;
+}
+
+.activity-heading > svg {
+  color: #48d9f0;
+  width: 27px;
+  height: 27px;
+}
+
+.activity-heading h2 {
+  margin: 0 0 5px;
+  font-size: 19px;
+}
+
+.activity-heading p {
+  margin: 0;
+  color: #9baac5;
+  font-size: 12px;
+}
+
+.activity-count {
+  margin-left: auto;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: rgba(72, 217, 240, 0.1);
+  color: #48d9f0;
+  font-size: 11px;
+}
+
+.activity-list {
+  display: grid;
+  gap: 18px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.activity-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+}
+
+.activity-icon.add {
+  color: #53e5c0;
+  background: rgba(83, 229, 192, 0.12);
+}
+
+.activity-icon.update {
+  color: #48d9f0;
+  background: rgba(72, 217, 240, 0.12);
+}
+
+.activity-icon.delete {
+  color: #ff6685;
+  background: rgba(255, 102, 133, 0.12);
+}
+
+.activity-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-content strong {
+  font-size: 14px;
+}
+
+.activity-content p {
+  margin: 5px 0 8px;
+  color: #b6c3da;
+  font-size: 12px;
+}
+
+.activity-content span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #8494b2;
+  font-size: 11px;
+}
+
+.activity-empty {
+  padding: 30px;
+  text-align: center;
+  color: #9baac5;
+}
+
+.activity-empty svg {
+  color: #48d9f0;
+}
+
+.activity-empty p {
+  font-size: 13px;
+}
+
+@media (max-width: 500px) {
+  .activity-panel {
+    padding: 18px;
+  }
+
+  .activity-count {
+    display: none;
+  }
+}

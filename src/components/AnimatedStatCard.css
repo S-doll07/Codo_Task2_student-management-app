@@ -1,0 +1,158 @@
+
+.animated-stat-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 23px;
+  border-radius: 18px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(16, 43, 58, 0.96),
+    rgba(8, 27, 40, 0.96)
+  );
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--stat-accent) 22%,
+    transparent
+  );
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.16),
+    0 0 15px color-mix(
+      in srgb,
+      var(--stat-accent) 7%,
+      transparent
+    );
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.animated-stat-card:hover {
+  transform: translateY(-6px);
+
+  border-color: var(--stat-accent);
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.25),
+    0 0 22px color-mix(
+      in srgb,
+      var(--stat-accent) 20%,
+      transparent
+    );
+}
+
+.stat-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.stat-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 13px;
+
+  color: var(--stat-accent);
+
+  background: color-mix(
+    in srgb,
+    var(--stat-accent) 13%,
+    transparent
+  );
+
+  box-shadow:
+    0 0 16px color-mix(
+      in srgb,
+      var(--stat-accent) 13%,
+      transparent
+    );
+}
+
+.stat-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  font-size: 11px;
+  color: #A5C5D0;
+}
+
+.indicator-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #43E6B2;
+
+  box-shadow: 0 0 9px #43E6B2;
+}
+
+.stat-number {
+  color: #FFFFFF;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-title {
+  margin-top: 7px;
+  color: #D6E8EF;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.stat-subtitle {
+  margin-top: 6px;
+  color: #8FAFBE;
+  font-size: 11px;
+}
+
+.stat-accent-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  height: 2px;
+
+  background: var(--stat-accent);
+
+  box-shadow: 0 0 12px var(--stat-accent);
+
+  transition: width 0.3s ease;
+}
+
+.animated-stat-card:hover .stat-accent-line {
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .animated-stat-card {
+    padding: 17px;
+  }
+
+  .stat-number {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-stat-card,
+  .stat-accent-line {
+    transition: none;
+  }
+
+  .animated-stat-card:hover {
+    transform: none;
+  }
+}

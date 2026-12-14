@@ -1,0 +1,139 @@
+
+.analytics-section {
+  margin-top: 35px;
+  width: 100%;
+}
+
+.analytics-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.analytics-tag {
+  color: #48D9F0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.analytics-heading h2 {
+  margin: 7px 0;
+  color: #eaf6ff;
+  font-size: 25px;
+}
+
+.analytics-heading p {
+  margin: 0;
+  color: #9eafc5;
+  font-size: 13px;
+}
+
+.analytics-live {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: 1px solid rgba(83, 229, 192, 0.35);
+  border-radius: 20px;
+  color: #53E5C0;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.analytics-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #53E5C0;
+  box-shadow: 0 0 10px #53E5C0;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.analytics-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid rgba(72, 217, 240, 0.2);
+  border-radius: 18px;
+  background: rgba(12, 24, 44, 0.92);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  transition: 0.3s ease;
+}
+
+.analytics-card:hover {
+  border-color: rgba(72, 217, 240, 0.6);
+  box-shadow: 0 0 22px rgba(72, 217, 240, 0.12);
+  transform: translateY(-4px);
+}
+
+.chart-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.chart-heading h3 {
+  color: #eaf6ff;
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+
+.chart-heading p {
+  color: #93a7bd;
+  font-size: 12px;
+  margin: 0;
+}
+
+.chart-symbol {
+  color: #48D9F0;
+  font-size: 25px;
+}
+
+.chart-empty {
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #a9bbce;
+  text-align: center;
+}
+
+.chart-empty span {
+  font-size: 38px;
+  color: #48D9F0;
+  margin-bottom: 10px;
+}
+
+.chart-empty p {
+  margin: 5px;
+  font-weight: 600;
+}
+
+.chart-empty small {
+  color: #8295aa;
+}
+
+@media (max-width: 850px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .analytics-card {
+    padding: 14px;
+  }
+
+  .analytics-heading h2 {
+    font-size: 21px;
+  }
+}
