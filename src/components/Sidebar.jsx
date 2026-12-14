@@ -6,11 +6,11 @@ import {
   Users,
   Activity,
   X,
-  CalendarDays
+  CalendarDays,
+  GraduationCap
 } from "lucide-react";
 
 import "./Sidebar.css";
-
 
 function Sidebar({ activeSection, onNavigate, isOpen, onClose }) {
   const menuItems = [
@@ -18,6 +18,7 @@ function Sidebar({ activeSection, onNavigate, isOpen, onClose }) {
     { id: "analytics", label: "Analytics", icon: ChartNoAxesCombined },
     { id: "register", label: "Register Student", icon: UserPlus },
     { id: "students", label: "Students", icon: Users },
+    { id: "exam-marks", label: "Exam Marks", icon: GraduationCap },
     { id: "activity", label: "Recent Activity", icon: Activity },
     { id: "attendance", label: "Attendance", icon: CalendarDays },
   ];
@@ -35,7 +36,11 @@ function Sidebar({ activeSection, onNavigate, isOpen, onClose }) {
             <span>StudentHub</span>
           </div>
 
-          <button className="sidebar-close" onClick={onClose}>
+          <button
+            className="sidebar-close"
+            onClick={onClose}
+            type="button"
+          >
             <X size={20} />
           </button>
         </div>
@@ -49,6 +54,7 @@ function Sidebar({ activeSection, onNavigate, isOpen, onClose }) {
             return (
               <button
                 key={item.id}
+                type="button"
                 className={`sidebar-link ${
                   activeSection === item.id ? "active" : ""
                 }`}

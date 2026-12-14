@@ -9,7 +9,7 @@ import {
 
 import "./ActivityTimeline.css";
 
-function ActivityTimeline({ activities }) {
+function ActivityTimeline({ activities = [] }) {
   const icons = {
     add: UserPlus,
     update: UserPen,
@@ -43,7 +43,10 @@ function ActivityTimeline({ activities }) {
           <h2>Recent Activity</h2>
           <p>Your latest student management activities</p>
         </div>
-        <span className="activity-count">{activities.length} Activities</span>
+
+        <span className="activity-count">
+          {activities.length} Activities
+        </span>
       </div>
 
       <div className="activity-list">
@@ -59,6 +62,7 @@ function ActivityTimeline({ activities }) {
               <div className="activity-content">
                 <strong>{item.title}</strong>
                 <p>{item.description}</p>
+
                 <span>
                   <Clock size={12} />
                   {new Date(item.timestamp).toLocaleString()}

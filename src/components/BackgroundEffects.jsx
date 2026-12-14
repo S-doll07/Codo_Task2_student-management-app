@@ -1,91 +1,93 @@
 
 import "./BackgroundEffects.css";
 
-// Medium-density floating particles
-const particles = [
-  { x: "5%", y: "12%", size: 3, duration: 9, delay: 0 },
-  { x: "12%", y: "35%", size: 2, duration: 11, delay: 2 },
-  { x: "19%", y: "75%", size: 4, duration: 10, delay: 1 },
-  { x: "25%", y: "20%", size: 2, duration: 12, delay: 4 },
-  { x: "32%", y: "55%", size: 3, duration: 8, delay: 2 },
-  { x: "38%", y: "88%", size: 2, duration: 10, delay: 5 },
-  { x: "44%", y: "15%", size: 4, duration: 13, delay: 1 },
-  { x: "50%", y: "45%", size: 2, duration: 9, delay: 3 },
-  { x: "56%", y: "70%", size: 3, duration: 11, delay: 0 },
-  { x: "62%", y: "25%", size: 2, duration: 10, delay: 4 },
-  { x: "68%", y: "85%", size: 4, duration: 12, delay: 2 },
-  { x: "74%", y: "40%", size: 3, duration: 9, delay: 5 },
-  { x: "80%", y: "10%", size: 2, duration: 11, delay: 1 },
-  { x: "86%", y: "60%", size: 4, duration: 10, delay: 3 },
-  { x: "92%", y: "30%", size: 2, duration: 13, delay: 0 },
-  { x: "97%", y: "80%", size: 3, duration: 9, delay: 4 },
-  { x: "8%", y: "90%", size: 2, duration: 12, delay: 3 },
-  { x: "22%", y: "48%", size: 3, duration: 10, delay: 5 },
-  { x: "35%", y: "5%", size: 2, duration: 9, delay: 2 },
-  { x: "48%", y: "95%", size: 4, duration: 11, delay: 4 },
-  { x: "59%", y: "52%", size: 2, duration: 13, delay: 1 },
-  { x: "71%", y: "5%", size: 3, duration: 10, delay: 3 },
-  { x: "83%", y: "92%", size: 2, duration: 12, delay: 0 },
-  { x: "95%", y: "48%", size: 3, duration: 9, delay: 5 },
-  { x: "15%", y: "60%", size: 2, duration: 11, delay: 2 },
-  { x: "41%", y: "35%", size: 3, duration: 10, delay: 4 },
-  { x: "66%", y: "15%", size: 2, duration: 12, delay: 1 },
-  { x: "89%", y: "72%", size: 4, duration: 9, delay: 3 },
-];
+// Dense background starfield
+const stars = Array.from({ length: 220 }, (_, i) => ({
+  left: `${(i * 37 + 13) % 100}%`,
+  top: `${(i * 61 + 7) % 100}%`,
+  delay: `${(i * 0.37) % 8}s`,
+  duration: `${2 + (i % 5)}s`,
+  size: i % 15 === 0 ? 3 : i % 5 === 0 ? 2 : 1,
+  bright: i % 9 === 0
+}));
 
-// Independent twinkling stars
-const stars = [
-  { x: "9%", y: "22%", delay: 0 },
-  { x: "18%", y: "85%", delay: 1.2 },
-  { x: "29%", y: "10%", delay: 2.4 },
-  { x: "37%", y: "67%", delay: 0.7 },
-  { x: "46%", y: "30%", delay: 3 },
-  { x: "54%", y: "90%", delay: 1.8 },
-  { x: "63%", y: "48%", delay: 0.4 },
-  { x: "72%", y: "18%", delay: 2.1 },
-  { x: "79%", y: "77%", delay: 3.5 },
-  { x: "88%", y: "38%", delay: 1 },
-  { x: "96%", y: "12%", delay: 2.8 },
-  { x: "25%", y: "42%", delay: 1.5 },
+// Large sparkling stars
+const sparkles = Array.from({ length: 35 }, (_, i) => ({
+  left: `${(i * 47 + 19) % 100}%`,
+  top: `${(i * 67 + 11) % 100}%`,
+  delay: `${(i * 0.8) % 10}s`,
+  duration: `${3 + (i % 4)}s`
+}));
+
+// Shooting stars
+const shootingStars = [
+  { top: "18%", delay: "2s", duration: "12s" },
+  { top: "43%", delay: "9s", duration: "16s" },
+  { top: "70%", delay: "15s", duration: "18s" }
 ];
 
 function BackgroundEffects() {
   return (
     <div className="background-effects" aria-hidden="true">
 
-      {/* Soft neon atmosphere */}
-      <div className="neon-glow glow-one"></div>
-      <div className="neon-glow glow-two"></div>
-      <div className="neon-glow glow-three"></div>
+      {/* Deep cosmic sky */}
+      <div className="cosmic-nebula nebula-one" />
+      <div className="cosmic-nebula nebula-two" />
+      <div className="cosmic-nebula nebula-three" />
 
-      {/* Floating particles */}
-      <div className="floating-layer">
-        {particles.map((particle, index) => (
+      {/* Green Northern Lights */}
+      <div className="aurora-layer">
+        <div className="aurora aurora-one" />
+        <div className="aurora aurora-two" />
+        <div className="aurora aurora-three" />
+        <div className="aurora aurora-four" />
+        <div className="aurora aurora-five" />
+      </div>
+
+      {/* Distant stars */}
+      <div className="space-stars">
+        {stars.map((star, index) => (
           <span
-            key={`particle-${index}`}
-            className="neon-particle"
+            key={index}
+            className={`space-star ${star.bright ? "bright-star" : ""}`}
             style={{
-              left: particle.x,
-              top: particle.y,
-              width: `${particle.size}px`,
-              height: `${particle.size}px`,
-              animationDuration: `${particle.duration}s`,
-              animationDelay: `${particle.delay}s`,
+              left: star.left,
+              top: star.top,
+              width: `${star.size}px`,
+              height: `${star.size}px`,
+              animationDelay: star.delay,
+              animationDuration: star.duration
             }}
           />
         ))}
       </div>
 
-      {/* Twinkling stars */}
-      <div className="twinkle-layer">
-        {stars.map((star, index) => (
+      {/* Larger starbursts */}
+      <div className="sparkle-layer">
+        {sparkles.map((star, index) => (
           <span
-            key={`star-${index}`}
-            className="twinkle-star"
+            key={index}
+            className="cosmic-sparkle"
             style={{
-              left: star.x,
-              top: star.y,
-              animationDelay: `${star.delay}s`,
+              left: star.left,
+              top: star.top,
+              animationDelay: star.delay,
+              animationDuration: star.duration
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Shooting stars */}
+      <div className="shooting-layer">
+        {shootingStars.map((star, index) => (
+          <span
+            key={index}
+            className="shooting-star"
+            style={{
+              top: star.top,
+              animationDelay: star.delay,
+              animationDuration: star.duration
             }}
           />
         ))}

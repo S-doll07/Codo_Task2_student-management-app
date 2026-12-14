@@ -1,219 +1,463 @@
 
-/* =================================
-   STUDENTHUB NEON GALAXY BACKGROUND
-================================= */
+/* ==========================================
+   STUDENTHUB — ENCHANTED AURORA COSMOS
+   Pink Cosmic Sky + Emerald Northern Lights
+   ========================================== */
 
 .background-effects {
   position: fixed;
   inset: 0;
   width: 100%;
-  height: 100vh;
+  height: 100%;
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
 
   background:
     radial-gradient(
-      ellipse at 15% 20%,
-      rgba(0, 190, 200, 0.13),
-      transparent 45%
+      ellipse at 75% 20%,
+      rgba(160, 45, 115, 0.38),
+      transparent 48%
     ),
     radial-gradient(
-      ellipse at 85% 75%,
-      rgba(0, 110, 190, 0.15),
-      transparent 45%
+      ellipse at 15% 75%,
+      rgba(125, 35, 85, 0.35),
+      transparent 55%
     ),
-    #06151e;
+    linear-gradient(
+      145deg,
+      #100610,
+      #260d20 48%,
+      #120817
+    );
 }
 
-/* Keep animation layers full-screen */
+/* ==========================================
+   PINK COSMIC NEBULA
+   ========================================== */
 
-.floating-layer,
-.twinkle-layer {
+.cosmic-nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  pointer-events: none;
+}
+
+.nebula-one {
+  width: 650px;
+  height: 500px;
+  top: 5%;
+  left: -15%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(224, 62, 135, 0.24),
+    transparent 70%
+  );
+
+  animation: nebulaFloat 35s ease-in-out infinite alternate;
+}
+
+.nebula-two {
+  width: 700px;
+  height: 550px;
+  bottom: -20%;
+  right: -15%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(165, 55, 125, 0.23),
+    transparent 70%
+  );
+
+  animation: nebulaFloat 42s ease-in-out infinite alternate-reverse;
+}
+
+.nebula-three {
+  width: 450px;
+  height: 400px;
+  top: 35%;
+  left: 35%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(110, 35, 90, 0.17),
+    transparent 70%
+  );
+}
+
+@keyframes nebulaFloat {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(60px, -35px) scale(1.2);
+  }
+}
+
+/* ==========================================
+   NORTHERN LIGHTS / AURORA LAYER
+   ========================================== */
+
+.aurora-layer {
   position: absolute;
   inset: 0;
   overflow: hidden;
+  opacity: 0.85;
 }
 
-/* =================================
-   FLOATING PARTICLES
-================================= */
+/* Each curtain has a different shape and motion */
 
-.neon-particle {
+.aurora {
+  position: absolute;
+  top: -20%;
+  width: 28%;
+  height: 100%;
+
+  border-radius: 50%;
+  filter: blur(35px);
+
+  transform-origin: top center;
+  mix-blend-mode: screen;
+
+  will-change: transform, opacity;
+}
+
+/* Emerald curtain */
+
+.aurora-one {
+  left: 8%;
+
+  background: linear-gradient(
+    180deg,
+    rgba(95, 255, 180, 0.0) 0%,
+    rgba(40, 220, 130, 0.15) 25%,
+    rgba(35, 245, 145, 0.48) 48%,
+    rgba(45, 200, 125, 0.18) 75%,
+    transparent 100%
+  );
+
+  animation: auroraWaveOne 13s ease-in-out infinite alternate;
+}
+
+/* Mint green curtain */
+
+.aurora-two {
+  left: 27%;
+  width: 23%;
+
+  background: linear-gradient(
+    180deg,
+    transparent 5%,
+    rgba(140, 255, 190, 0.12) 25%,
+    rgba(100, 255, 165, 0.42) 50%,
+    rgba(45, 205, 130, 0.18) 78%,
+    transparent 100%
+  );
+
+  animation: auroraWaveTwo 17s ease-in-out infinite alternate;
+}
+
+/* Deep jade curtain */
+
+.aurora-three {
+  left: 48%;
+  width: 25%;
+
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(30, 190, 120, 0.18) 30%,
+    rgba(60, 245, 150, 0.4) 55%,
+    rgba(30, 180, 115, 0.13) 80%,
+    transparent
+  );
+
+  animation: auroraWaveThree 15s ease-in-out infinite alternate;
+}
+
+/* Bright green curtain */
+
+.aurora-four {
+  left: 68%;
+  width: 20%;
+
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(100, 255, 175, 0.14) 25%,
+    rgba(70, 255, 150, 0.42) 50%,
+    rgba(30, 180, 110, 0.12) 78%,
+    transparent
+  );
+
+  animation: auroraWaveOne 19s ease-in-out infinite alternate-reverse;
+}
+
+/* Soft atmospheric glow */
+
+.aurora-five {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 75%;
+
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    rgba(55, 230, 135, 0.12),
+    transparent 65%
+  );
+
+  filter: blur(65px);
+
+  animation: auroraGlow 12s ease-in-out infinite alternate;
+}
+
+/* Aurora movements */
+
+@keyframes auroraWaveOne {
+  0% {
+    transform: translateX(-30px) skewX(-12deg) scaleY(0.9);
+    opacity: 0.55;
+  }
+
+  50% {
+    transform: translateX(45px) skewX(8deg) scaleY(1.15);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: translateX(-10px) skewX(-5deg) scaleY(1);
+    opacity: 0.65;
+  }
+}
+
+@keyframes auroraWaveTwo {
+  0% {
+    transform: translateX(35px) skewX(12deg) scaleY(1);
+    opacity: 0.45;
+  }
+
+  100% {
+    transform: translateX(-40px) skewX(-10deg) scaleY(1.2);
+    opacity: 0.85;
+  }
+}
+
+@keyframes auroraWaveThree {
+  0% {
+    transform: translateX(-25px) skewX(-8deg);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translateX(50px) skewX(12deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes auroraGlow {
+  from {
+    opacity: 0.4;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* ==========================================
+   DENSE STARFIELD
+   ========================================== */
+
+.space-stars {
+  position: absolute;
+  inset: 0;
+}
+
+.space-star {
   position: absolute;
   display: block;
   border-radius: 50%;
 
-  background: #75faff;
+  background: #fff4f5;
 
   box-shadow:
-    0 0 5px #00eaff,
-    0 0 12px rgba(0, 234, 255, 0.85),
-    0 0 22px rgba(0, 234, 255, 0.4);
+    0 0 4px rgba(255, 245, 250, 0.9),
+    0 0 9px rgba(255, 160, 205, 0.4);
 
-  opacity: 0.45;
-
-  animation: neonFloat 10s ease-in-out infinite;
-
-  will-change: transform, opacity;
+  animation: starPulse 3s ease-in-out infinite;
 }
 
-@keyframes neonFloat {
-  0% {
-    transform: translate3d(0, 0, 0) scale(0.8);
-    opacity: 0.25;
-  }
-
-  25% {
-    transform: translate3d(14px, -20px, 0) scale(1.2);
-    opacity: 0.9;
+@keyframes starPulse {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.7);
   }
 
   50% {
-    transform: translate3d(-10px, -38px, 0) scale(0.9);
-    opacity: 0.4;
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* Brighter stars */
+
+.space-star.bright-star {
+  background: #ffffff;
+
+  box-shadow:
+    0 0 6px #ffffff,
+    0 0 13px #ffd4e8,
+    0 0 22px rgba(255, 110, 180, 0.7);
+}
+
+/* ==========================================
+   FOUR-POINT SPARKLING STARS
+   ========================================== */
+
+.sparkle-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.cosmic-sparkle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+
+  background: #fff0df;
+
+  clip-path: polygon(
+    50% 0%,
+    60% 40%,
+    100% 50%,
+    60% 60%,
+    50% 100%,
+    40% 60%,
+    0% 50%,
+    40% 40%
+  );
+
+  filter: drop-shadow(0 0 6px #ffd7e7);
+
+  opacity: 0;
+  transform: scale(0.2);
+
+  animation: cosmicTwinkle 4s ease-in-out infinite;
+}
+
+@keyframes cosmicTwinkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
   }
 
-  75% {
-    transform: translate3d(18px, -20px, 0) scale(1.25);
-    opacity: 0.85;
+  35% {
+    opacity: 0.9;
+    transform: scale(1) rotate(45deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.5) rotate(90deg);
+  }
+
+  70% {
+    opacity: 0.3;
+    transform: scale(0.6) rotate(135deg);
+  }
+}
+
+/* ==========================================
+   SHOOTING STARS
+   ========================================== */
+
+.shooting-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.shooting-star {
+  position: absolute;
+  left: -150px;
+
+  width: 130px;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff
+  );
+
+  box-shadow:
+    0 0 10px #fff,
+    0 0 20px #ff9dc7;
+
+  transform: rotate(-25deg);
+  opacity: 0;
+
+  animation: shootingStar 12s linear infinite;
+}
+
+@keyframes shootingStar {
+  0%, 65% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-25deg);
+  }
+
+  68% {
+    opacity: 1;
+  }
+
+  76% {
+    opacity: 0;
+    transform: translate(120vw, 45vh) rotate(-25deg);
   }
 
   100% {
-    transform: translate3d(0, 0, 0) scale(0.8);
-    opacity: 0.25;
+    opacity: 0;
   }
 }
 
-/* =================================
-   TWINKLING STARS
-================================= */
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
 
-.twinkle-star {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-
-  border-radius: 50%;
-
-  background: #c8ffff;
-
-  box-shadow:
-    0 0 5px #00eaff,
-    0 0 12px #00dfff,
-    0 0 20px rgba(0, 238, 255, 0.8);
-
-  opacity: 0;
-
-  animation: starTwinkle 3.5s ease-in-out infinite;
-
-  will-change: transform, opacity;
-}
-
-/* Four-point sparkle effect */
-
-.twinkle-star::before,
-.twinkle-star::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-
-  background: rgba(170, 255, 255, 0.9);
-  transform: translate(-50%, -50%);
-
-  border-radius: 50%;
-}
-
-.twinkle-star::before {
-  width: 1px;
-  height: 15px;
-
-  box-shadow: 0 0 5px #00eaff;
-}
-
-.twinkle-star::after {
-  width: 15px;
-  height: 1px;
-
-  box-shadow: 0 0 5px #00eaff;
-}
-
-/* Twinkling animation */
-
-@keyframes starTwinkle {
-  0%, 100% {
-    opacity: 0.05;
-    transform: scale(0.4) rotate(0deg);
+@media (max-width: 768px) {
+  .aurora-layer {
+    opacity: 0.55;
   }
 
-  25% {
-    opacity: 0.9;
-    transform: scale(1.2) rotate(45deg);
+  .aurora {
+    filter: blur(28px);
   }
 
-  50% {
-    opacity: 0.25;
-    transform: scale(0.7) rotate(90deg);
-  }
-
-  75% {
-    opacity: 1;
-    transform: scale(1.4) rotate(135deg);
+  .cosmic-sparkle {
+    width: 7px;
+    height: 7px;
   }
 }
 
-/* =================================
-   NEON ATMOSPHERIC GLOW
-================================= */
-
-.neon-glow {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  pointer-events: none;
-}
-
-.glow-one {
-  width: 260px;
-  height: 260px;
-  top: 10%;
-  left: -100px;
-  background: rgba(0, 220, 220, 0.11);
-}
-
-.glow-two {
-  width: 300px;
-  height: 300px;
-  right: -120px;
-  top: 35%;
-  background: rgba(0, 140, 220, 0.12);
-}
-
-.glow-three {
-  width: 220px;
-  height: 220px;
-  bottom: -100px;
-  left: 40%;
-  background: rgba(0, 240, 200, 0.08);
-}
-
-/* =================================
-   ACCESSIBILITY
-================================= */
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .neon-particle,
-  .twinkle-star {
-    animation: none;
-    opacity: 0.45;
+  .space-star,
+  .cosmic-sparkle,
+  .cosmic-nebula,
+  .aurora,
+  .shooting-star {
+    animation: none !important;
   }
-}
 
-/* Reduce effects on smaller screens */
-
-@media (max-width: 600px) {
-  .neon-glow {
-    filter: blur(65px);
+  .space-star,
+  .cosmic-sparkle {
+    opacity: 0.8;
   }
 }
